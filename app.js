@@ -14,23 +14,29 @@ document.querySelector('#language').onclick=function(){
 document.querySelector('#close').onclick=()=>modal.close()
 document.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>{
   document.querySelector('#heading').textContent=button.textContent
-  const panels={
-    branches:t('ابحث عن Burger777 في خرائط Google.','Search Google Maps for Burger777.')+
-      '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Burger777">'+t('فتح الخرائط ↗','Open Maps ↗')+'</a>',
-    support:t('رقم خدمة العملاء غير متاح في النسخة التجريبية.','Customer care contact details are unavailable in this beta.'),
-    social:t('سنضيف روابط حساباتنا بعد التحقق منها.','Social links will appear here once verified.'),
-    order:t('تجربة فقط. لن يُرسل الطلب للمطعم.','Demo only. No order will be sent.')+
-      '<form><label>'+t('البرجر','Burger')+'<select><option>'+t('سفنز','Sevens')+'</option><option>'+t('ماكسي تشيكن','Maxi Chicken')+'</option><option>'+t('سبايسي بيف XL','Spicy Beef XL')+'</option></select></label><label>'+t('الكمية','Quantity')+'<input type="number" required min="1" max="99" value="1"></label><button class="primary">'+t('مراجعة الطلب','Review order')+'</button></form><p role="status"></p>'
+  const branches = [
+    [t('فرع المصيف','Al Masif'), 'https://maps.app.goo.gl/LyFWMbzSEehWBvFL7?g_st=ic'],
+    [t('فرع الملقا','Al Malqa'), 'https://maps.app.goo.gl/KkEeYR5ckvhTBJ4L8?g_st=ic']
+  ]
+  const social = [
+    [t('تيك توك','TikTok'), 'https://www.tiktok.com/@777burger?_r=1&_t=ZS-9CN2d8BPMXs'],
+    [t('إنستغرام','Instagram'), 'https://www.instagram.com/777burger?bqrl=YmxrNDdrMDd0YmVu'],
+    [t('سناب شات','Snapchat'), 'https://snapchat.com/t/kmScMacV']
+  ]
+  const panel = button.dataset.open
+  content.replaceChildren()
+  if (panel === 'support') {
+    content.append(t('للاستفسارات والملاحظات، راسلنا عبر إنستغرام.','For questions and feedback, message us on Instagram.'))
   }
-  content.innerHTML=panels[button.dataset.open]
-  const form=content.querySelector('form')
-  if(form){
-    const summary=content.querySelector('p')
-    form.oninput=()=>summary.textContent=''
-    form.onsubmit=e=>{
-      e.preventDefault()
-      summary.textContent=form.elements[0].value+' × '+form.elements[1].value+t(' — لم يُرسل الطلب',' — Order not sent')
-    }
+  if (panel === 'branches') content.append(t('اختر فرعًا لفتح خرائط Google','Select a branch to open Google Maps'))
+  const links = {branches, social, support:[social[1]]}
+  for (const [label, url] of links[panel]) {
+    const link = document.createElement('a')
+    link.href = url
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.textContent = label + ' ↗'
+    content.append(link)
   }
   modal.showModal()
 })
