@@ -33,3 +33,49 @@ document.addEventListener('keydown', event => {
     language.focus()
   }
 })
+
+async function loadContent() {
+  const response = await fetch('site.json', {cache:'no-cache'})
+  if (!response.ok) return
+  const {links,slides,seconds} = await response.json()
+  for (const element of document.querySelectorAll('[data-link]')) {
+    const key = element.dataset.link
+    const value = links[key]
+    if (key === 'phone' && /^05\d{8}$/.test(value)) {
+      element.href = 'tel:+966' + value.slice(1)
+      element.querySelector('bdi').textContent = value
+    } else if (/^https:\/\//i.test(value)) {
+      if (element.tagName === 'A') element.href = value
+      else {
+        const link = document.createElement('a')
+        link.href = value
+        link.append(...element.childNodes)
+        element.replaceWith(link)
+      }
+    }
+  }
+  const photo = document.querySelector('.frame img')
+  let index = 0
+  function showSlide() {
+    photo.src = slides[index]
+    if (slides[index] !== 'storefront.webp') photo.alt = 'Burger777'
+  }
+  showSlide()
+  if (slides.length < 2) return
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const control = document.createElement('button')
+  function update() {
+    control.textContent = paused ? '▶' : 'Ⅱ'
+    control.setAttribute('aria-label', paused ? 'تشغيل / Play' : 'إيقاف مؤقت / Pause')
+  }
+  update()
+  control.onclick = () => { paused = !paused; update() }
+  photo.parentElement.append(control)
+  setInterval(() => {
+    if (!paused && !document.hidden) {
+      index = (index + 1) % slides.length
+      showSlide()
+    }
+  }, Math.max(3,seconds)*1000)
+}
+loadContent().catch(() => console.warn('Using default restaurant content'))

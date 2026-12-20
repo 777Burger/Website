@@ -46,3 +46,5 @@ html[lang=en] .bbq div{direction:ltr}
 .bbq h2{font-size:6.2cqw;margin:0}
 .bbq a{font-size:4.1cqw;padding:10px 0}
 .bbq bdi{text-decoration:underline;text-underline-offset:4px}
+.frame{position:relative}
+.frame button{position:absolute;bottom:8px;left:8px;padding:0;width:38px;height:38px;background:#000a}

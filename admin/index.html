@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة Burger777</title>
+<link rel="stylesheet" href="admin.css">
+<main>
+<header><img width="88" src="../777.svg" alt="777"><a href="../" target="_blank" rel="noopener">عرض الموقع</a></header>
+<h1>إدارة الموقع</h1>
+<form id="login">
+<h2>تسجيل الدخول عبر رمز GitHub</h2>
+<p>أدخل رمزًا مخصصًا لمستودع Website فقط. يُرسل إلى GitHub للتحقق والنشر، وينتهي استخدامه عند الخروج أو تحديث الصفحة.</p>
+<details><summary>كيف أنشئ الرمز؟</summary>
+<ol><li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء رمز محدود الصلاحية</a> بحساب 777Burger.</li>
+<li>اختر اسمًا للرمز وتاريخ انتهاء قصيرًا.</li>
+<li>في Repository access اختر Only select repositories وحدّد Website وحده.</li>
+<li>في Permissions اختر Contents ثم Read and write، واترك باقي الصلاحيات الافتراضية.</li>
+<li>اضغط Generate token واحفظه في مدير كلمات المرور. لا ترسله لأحد.</li></ol></details>
+<label>رمز الدخول<input id="token" type="password" autocomplete="off" dir="ltr" required></label>
+<button>دخول</button>
+</form>
+<form id="editor" hidden>
+<section><h2>صور الواجهة</h2>
+<p>اختر صورة من ألبومك أو أضف حتى ٥ صور تتبدّل تلقائيًا. المعاينة توضح القصّ الذي سيراه الزوار.</p>
+<div id="slides"></div>
+<button type="button" id="add">＋ إضافة صورة</button>
+<input id="file" type="file" accept="image/*" hidden>
+<label>مدة عرض كل صورة بالثواني<input id="seconds" type="number" min="3" max="60" required></label>
+<button type="button" id="restore">استعادة صورة اللوحة وحدها</button>
+</section>
+<section><details><summary>الروابط ورقم حفلات الشواء</summary><div id="fields"></div></details></section>
+<p>التغييرات المنشورة متاحة للجميع وتبقى في سجل GitHub. استخدم صورًا ومعلومات عامة فقط.</p>
+<button id="save">حفظ ونشر</button>
+<button type="button" id="logout">تسجيل الخروج</button>
+</form>
+<p id="status" role="status"></p>
+</main>
+<script src="admin.js"></script></html>
