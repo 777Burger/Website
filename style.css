@@ -48,3 +48,4 @@ html[lang=en] .bbq div{direction:ltr}
 .bbq bdi{text-decoration:underline;text-underline-offset:4px}
 .frame{position:relative}
 .frame button{position:absolute;bottom:8px;left:8px;padding:0;width:38px;height:38px;background:#000a}
+main>a[data-link="menu"]{padding-block:24px;font-size:18px;font-weight:700;-webkit-text-stroke:.35px currentColor}
