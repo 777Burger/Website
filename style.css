@@ -26,9 +26,9 @@ svg{stroke:white;fill:none;stroke-width:2;width:28px;stroke-linejoin:round}
 a:hover,button:hover{filter:brightness(1.18)}
 :focus-visible{outline:3px solid #ffb52b;outline-offset:2px}
 .stores a:last-child{flex-direction:row-reverse}
-.delivery{margin:20px 0 0}
-.delivery h2{font-size:16px;margin:0 0 8px}
-.delivery div{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.delivery a,.delivery span{display:grid;place-items:center;min-height:60px;padding:6px}
-.delivery img{width:100%;height:clamp(48px,15cqw,66px);object-fit:contain}
-.delivery a:hover{background:#ffffff12;border-radius:14px}
+.delivery{margin-top:3cqw}
+.delivery h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+.delivery div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw}
+.delivery a,.delivery span{display:grid;place-items:center;background:#324d61;border-radius:3.6cqw;height:21cqw}
+.delivery img{width:32cqw;height:14cqw;object-fit:contain}
+.delivery img[src$="toyou.svg"]{height:11cqw}
