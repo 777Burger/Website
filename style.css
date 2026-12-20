@@ -40,3 +40,10 @@ a:hover,button:hover{filter:brightness(1.07)}
 #languages{position:absolute;left:0;top:48px;padding:5px;background:#fff;border-radius:14px;box-shadow:0 5px 20px #0003}
 #languages button{display:block;width:122px;background:white;color:var(--deep);font:inherit;border-radius:10px}
 #languages button:hover,#languages button[aria-pressed=true]{background:#d8f4f5;color:#005c64}
+.bbq{display:flex;direction:rtl;align-items:center;background:var(--card);margin-top:3cqw;border-radius:4cqw;overflow:hidden}
+.bbq img{width:44%;height:auto;clip-path:ellipse(98% 98% at 100% 100%)}
+.bbq div{flex:1;direction:rtl}
+html[lang=en] .bbq div{direction:ltr}
+.bbq h2{font-size:6.2cqw;margin:0}
+.bbq a{font-size:4.1cqw;padding:10px 0}
+.bbq bdi{text-decoration:underline;text-underline-offset:4px}
