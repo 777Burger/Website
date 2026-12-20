@@ -12,7 +12,13 @@ const names = {
   jahez:'جاهز (اختياري)',toyou:'تويو (اختياري)',instagram:'إنستغرام',tiktok:'تيك توك',snapchat:'سناب شات'
 }
 let token, sha, data, slot
-function notify(text) { $('status').textContent = text }
+function notify(text) {
+  const login = !$('login').hidden
+  $('status').textContent = login ? '' : text
+  $('feedback').textContent = login ? text : ''
+  if(login && text) $('feedback').scrollIntoView({block:'nearest'})
+}
+$('token').oninput = () => notify('')
 async function request(route, body) {
   const res = await fetch('https://api.github.com'+route, {
     method:body?'PUT':'GET', cache:'no-store', redirect:'error',credentials:'omit',
@@ -87,10 +93,16 @@ $('login').onsubmit=async e=>{
   e.preventDefault()
   token=$('token').value.trim()
   $('token').value=''
+  if(!token.startsWith('github_pat_')){
+    const numeric = /^[0-9٠-٩]{6}$/.test(token)
+    token=null
+    notify(numeric ? 'لا يمكن الدخول برقم من ست خانات. افتح «كيف أنشئ الرمز؟» ثم الصق رمز الوصول الطويل من GitHub.' : 'أدخل رمز وصول GitHub كاملًا بدءًا من github_pat_')
+    return
+  }
   $('login').inert=true
   notify('جارٍ التحقق…')
   try{
-    if(!token.startsWith('github_pat_')) throw Error('استخدم رمز GitHub من نوع Fine-grained فقط.')
+
     const user=await request('/user')
     const info=await request(repo)
     if(user.login.toLowerCase()!=='777burger'||!info.permissions?.push) throw Error('الدخول مخصص لحساب 777Burger المخوّل بالنشر.')
