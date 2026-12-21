@@ -25,6 +25,20 @@ async function request(route, body) {
     headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
     body:body && JSON.stringify(body)
   })
+  if (res.status===403) {
+    const {message=''}=await res.json().catch(()=>({}))
+    if(res.headers.get('x-ratelimit-remaining')==='0'||/rate limit|abuse detection/i.test(message)){
+      throw Error('بلغت حد طلبات GitHub مؤقتًا. انتظر ثم أعد المحاولة دون تحديث الصفحة.')
+    }
+    if(body) {
+      $('retry').hidden=false
+      throw Error('رفض GitHub النشر (403). التعديلات ما زالت في هذه الصفحة. راجع صلاحية الكتابة أعلاه قبل إعادة المحاولة.')
+    }
+  }
+  if(res.status===401){
+    if(body) $('retry').hidden=false
+    throw Error('رمز GitHub غير صالح أو منتهي الصلاحية. أدخل رمزًا صالحًا.')
+  }
   if (res.status===409) throw Error('تغيّر المحتوى على GitHub. سجّل الدخول مجددًا لمراجعة النسخة الأحدث.')
   if (!res.ok) throw Error('تعذّر الوصول إلى GitHub ('+res.status+'). تحقق من الرمز وصلاحية Contents للمستودع Website.')
   return res.json()
@@ -138,19 +152,38 @@ $('editor').onsubmit=async e=>{
   data.links=Object.fromEntries(new FormData($('editor')))
   const bytes=new TextEncoder().encode(JSON.stringify(data,null,2))
   if(bytes.length>990000) return notify('الحجم كبير. احذف صورة أو اختصر الروابط.')
+  const replacement=$('replacement').value.trim()
+  if(replacement && !replacement.startsWith('github_pat_')) return notify('أدخل رمز GitHub كاملًا.')
   if(!confirm('نشر الصور والروابط الآن على موقع Burger777 العام؟')) return
   $('editor').inert=true
   notify('جارٍ حفظ التغييرات…')
   try{
+    if(replacement){
+      const previous=token
+      token=replacement
+      $('replacement').value=''
+      try {
+        const user=await request('/user')
+        if(user.login.toLowerCase()!=='777burger') throw Error('استخدم رمز حساب 777Burger.')
+      } catch(error) {
+        token=previous
+        throw error
+      }
+    }
     const content=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''))
     const result=await request(path,{message:'Update Burger777 public content',branch:'main',sha,content})
+    $('retry').hidden=true
     sha=result.content.sha
     notify('تم الحفظ في GitHub. قد يستغرق ظهور التحديث على الموقع بضع دقائق.')
   }catch(error){report(error)}
-  finally{$('editor').inert=false}
+  finally{
+    $('editor').inert=false
+    $('status').scrollIntoView({block:'nearest'})
+  }
 }
 function logout(){
   token=sha=data=null
+  $('retry').hidden=true
   $('login').reset()
   $('editor').reset()
   $('fields').replaceChildren()

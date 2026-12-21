@@ -14,5 +14,5 @@ button{background:#04555d;color:white;margin:4px 0 4px 5px}
 #save,#login button,#add{background:white;color:#04555d;font-weight:bold}
 button:disabled{opacity:.5}
 #slides img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;object-position:50% 48%;border-radius:14px;margin:12px 0 4px}
-#status:not(:empty){position:sticky;bottom:8px;background:#023e44}
+#status:not(:empty){background:#023e44}
 #feedback:not(:empty){background:#fff3df;color:#742e08;border-radius:10px;padding:10px;margin:8px 0;font-weight:bold}

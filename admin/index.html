@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>إدارة Burger777</title>
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="stylesheet" href="admin.css?v=3">
 <main>
 <header><img width="88" src="../777.svg" alt="777"><a href="../" target="_blank" rel="noopener">عرض الموقع</a></header>
 <h1>إدارة الموقع</h1>
@@ -34,9 +34,15 @@
 </section>
 <section><details><summary>الروابط ورقم حفلات الشواء</summary><div id="fields"></div></details></section>
 <p>التغييرات المنشورة متاحة للجميع وتبقى في سجل GitHub. استخدم صورًا ومعلومات عامة فقط.</p>
+<section id="retry" hidden>
+<h2>تعديل صلاحية النشر</h2>
+<p>أبقِ هذه الصفحة مفتوحة. افتح <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">إعدادات الرموز في GitHub</a> واختر الرمز المستخدم.</p>
+<p>حدّد <bdi>Website</bdi> فقط ضمن <bdi>Repository access</bdi> واختر <bdi>Contents → Read and write</bdi> في <bdi>Permissions</bdi> ثم احفظ. عد إلى هنا واضغط «حفظ ونشر» مجددًا.</p>
+<label>إذا أنشأت رمزًا جديدًا، ألصقه هنا دون تسجيل الخروج<input id="replacement" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_…" autocapitalize="none" spellcheck="false"></label>
+</section>
 <button id="save">حفظ ونشر</button>
 <button type="button" id="logout">تسجيل الخروج</button>
 </form>
 <p id="status" role="status"></p>
 </main>
-<script src="admin.js?v=2"></script></html>
+<script src="admin.js?v=3"></script></html>
