@@ -37,7 +37,7 @@ document.addEventListener('keydown', event => {
 async function loadContent() {
   const response = await fetch('site.json', {cache:'no-cache'})
   if (!response.ok) return
-  const {links,slides,seconds} = await response.json()
+  const {links,slides,seconds,crops=[]} = await response.json()
   for (const element of document.querySelectorAll('[data-link]')) {
     const key = element.dataset.link
     const value = links[key]
@@ -57,6 +57,7 @@ async function loadContent() {
   const photo = document.querySelector('.frame img')
   let index = 0
   function showSlide() {
+    photo.onload = () => applyCrop(photo,crops[index])
     photo.src = slides[index]
     if (slides[index] !== 'storefront.webp') photo.alt = 'Burger777'
   }

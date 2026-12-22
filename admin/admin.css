@@ -13,6 +13,14 @@ input{width:100%;margin-top:6px}
 button{background:#04555d;color:white;margin:4px 0 4px 5px}
 #save,#login button,#add{background:white;color:#04555d;font-weight:bold}
 button:disabled{opacity:.5}
-#slides img{display:block;width:100%;aspect-ratio:554 / 522;object-fit:cover;object-position:50% 48%;border-radius:14px;margin:12px 0 4px}
 #status:not(:empty){background:#023e44}
 #feedback:not(:empty){background:#fff3df;color:#742e08;border-radius:10px;padding:10px;margin:8px 0;font-weight:bold}
+.preview{position:relative;overflow:hidden;aspect-ratio:554/522;border-radius:14px;margin:14px 0 8px;background:#04555d;touch-action:none;cursor:grab;user-select:none}
+.preview:active{cursor:grabbing}
+.preview img{position:absolute;direction:ltr;pointer-events:none}
+.adjust{background:#04555d;border-radius:14px;padding:12px}
+.adjust label{margin:5px 0;display:block;font-weight:bold}
+.adjust output{float:left;direction:ltr}
+.adjust input{padding:0;margin:0;height:34px;accent-color:#a7f3eb;direction:ltr}
+.adjust button{background:#056873;padding:8px 12px}
+.adjust p{margin:0;font-size:14px}

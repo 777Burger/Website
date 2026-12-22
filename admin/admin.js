@@ -50,9 +50,55 @@ function render() {
   $('slides').replaceChildren()
   data.slides.forEach((src,i)=>{
     const img = new Image()
+    const crop=data.crops[i]
+    img.onload=()=>applyCrop(img,crop)
     img.src = src==='storefront.webp'?'../storefront.webp':src
     img.alt = 'معاينة '+(i+1)
-    $('slides').append(img)
+    const frame=document.createElement('div')
+    frame.className='preview'
+    frame.tabIndex=0
+    frame.setAttribute('aria-label','اسحب الصورة أو استخدم الأسهم لتحريكها')
+    frame.append(img)
+    const panel=document.createElement('div')
+    panel.className='adjust'
+    panel.innerHTML=`
+      <p>اسحب الصورة لضبط موضعها. كبّرها أولًا إذا كانت تملأ الإطار.</p>
+      <label>التكبير <output></output><input type="range" min="1" max="4" step="0.01"></label>
+      <label>التدوير <output></output><input type="range" min="-180" max="180" step="0.5"></label>
+      <button type="button">تدوير 90°</button>
+      <button type="button">إعادة الضبط</button>`
+    $('slides').append(frame,panel)
+    const [zoom,angle]=panel.querySelectorAll('input')
+    const [percent,degrees]=panel.querySelectorAll('output')
+    function refresh(){
+      zoom.value=crop.zoom??1
+      angle.value=crop.angle??0
+      percent.value=Math.round(zoom.value*100)+'%'
+      degrees.value=angle.value+'°'
+      applyCrop(img,crop)
+    }
+    zoom.oninput=()=>{crop.zoom=Number(zoom.value); refresh()}
+    angle.oninput=()=>{crop.angle=Number(angle.value); refresh()}
+    const [turn,reset]=panel.querySelectorAll('button')
+    turn.onclick=()=>{crop.angle=((Number(angle.value)+270)%360)-180;refresh()}
+    reset.onclick=()=>{Object.assign(crop,{zoom:1,angle:0,x:0,y:.04});refresh()}
+    let last
+    frame.onpointerdown=e=>{
+      if(!e.isPrimary) return
+      frame.setPointerCapture(e.pointerId)
+      last=e
+    }
+    frame.onpointermove=e=>{
+      if(!last || last.pointerId!==e.pointerId) return
+      applyCrop(img,crop,{x:e.clientX-last.clientX,y:e.clientY-last.clientY})
+      last=e
+    }
+    frame.onlostpointercapture=()=>{last=null}
+    frame.onkeydown=e=>{
+      const delta={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key]
+      if(delta){e.preventDefault();applyCrop(img,crop,{x:delta[0],y:delta[1]})}
+    }
+    refresh()
     function button(text,handler){
       const btn=document.createElement('button')
       btn.type='button'
@@ -61,8 +107,8 @@ function render() {
       $('slides').append(btn)
     }
     button('تغيير الصورة',()=>choose(i))
-    if(i) button('اجعلها الأولى',()=>{ data.slides.unshift(...data.slides.splice(i,1)); render() })
-    if(data.slides.length>1) button('إزالة',()=>{data.slides.splice(i,1);render()})
+    if(i) button('اجعلها الأولى',()=>{ data.slides.unshift(...data.slides.splice(i,1)); data.crops.unshift(...data.crops.splice(i,1)); render() })
+    if(data.slides.length>1) button('إزالة',()=>{data.slides.splice(i,1);data.crops.splice(i,1);render()})
   })
   $('add').hidden=data.slides.length>=5
 }
@@ -72,7 +118,7 @@ function choose(i){
   $('file').click()
 }
 $('add').onclick=()=>choose(data.slides.length)
-$('restore').onclick=()=>{ data.slides=['storefront.webp']; render() }
+$('restore').onclick=()=>{ data.slides=['storefront.webp']; data.crops=[{}]; render() }
 $('file').onchange=async()=>{
   const file=$('file').files[0]
   if(!file) return
@@ -98,6 +144,7 @@ $('file').onchange=async()=>{
     if(!src.startsWith('data:image/') || src.length>=180000) throw Error()
     if(session!==data) return
     data.slides[target]=src
+    data.crops[target]={}
     render()
     notify('تم تجهيز المعاينة. اضغط حفظ ونشر لتحديث الموقع.')
   }catch{notify('تعذر تجهيز الصورة. جرّب صورة أصغر بصيغة JPG أو PNG.')}
@@ -123,6 +170,7 @@ $('login').onsubmit=async e=>{
     const file=await request(path+'?ref=main')
     sha=file.sha
     data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
+    data.crops=data.slides.map((_,i)=>data.crops?.[i]??{})
     $('seconds').value=data.seconds
     $('fields').replaceChildren()
     for(const [key,name] of Object.entries(names)){
