@@ -62,6 +62,11 @@ async function loadContent() {
   let cover
   const duration = Math.max(3,seconds)*1000
 
+  function isPoster(src) {
+    return src.length === 164579 && src.startsWith('xA//E1bj5gj9aB0pRzX5LD/AIKX6r/0T',64000)
+  }
+  const repeat = slides.length === 1 && isPoster(slides[0]) && !still.matches
+
   function showSlide() {
     cover?.remove()
     cover = null
@@ -69,8 +74,8 @@ async function loadContent() {
     photo.onload = () => {
       applyCrop(photo,crops[index])
       // Identify this flattened poster by content, even after reordering slides.
-      if (still.matches || src.length !== 164579 ||
-          !src.startsWith('xA//E1bj5gj9aB0pRzX5LD/AIKX6r/0T',64000)) return
+      photo.style.visibility = 'visible'
+      if (still.matches || !isPoster(src)) return
       photo.alt = 'People who يحبون to eat, always come هنا — Burger777'
       cover = document.createElement('div')
       cover.setAttribute('aria-hidden','true')
@@ -89,17 +94,24 @@ async function loadContent() {
           top:100*edges[i]/1448+'%',bottom:100*(1448-edges[i+1])/1448+'%'
         })
         cover.append(strip)
-        const fade = strip.animate([{opacity:1},{opacity:0}],{
-          duration:step*.8,delay:step*i,fill:'both',easing:'ease-in-out'
-        })
-        if(paused) fade.pause()
+        // A shared timeline keeps the full poster visible for five seconds.
+        const fadeTime = step*.8
+        const cycle = step*(colors.length-1) + fadeTime + 5000
+        const fade = strip.animate([
+          {opacity:1,offset:0},
+          {opacity:1,offset:step*i/cycle,easing:'ease-in-out'},
+          {opacity:0,offset:(step*i+fadeTime)/cycle},
+          {opacity:0,offset:1}
+        ],{duration:cycle,iterations:repeat ? Infinity : 1,fill:'both'})
+        if(paused || document.hidden) fade.pause()
       })
     }
+    photo.style.visibility = "hidden"
     photo.alt = src==='storefront.webp' ? 'واجهة برجر 777 | Burger777' : 'Burger777'
     photo.src = src
   }
   showSlide()
-  if (slides.length < 2) return
+  if (slides.length < 2 && !repeat) return
   control.setAttribute('role','button')
   control.tabIndex = 0
   function update() {
@@ -119,6 +131,7 @@ async function loadContent() {
       if (!event.repeat) control.click()
     }
   }
+  if (repeat) return
   setInterval(() => {
     if (!paused && !document.hidden) {
       index = (index + 1) % slides.length
