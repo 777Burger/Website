@@ -55,23 +55,64 @@ async function loadContent() {
     }
   }
   const photo = document.querySelector('.frame img')
+  const control = photo.parentElement
+  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  let paused = still.matches
   let index = 0
+  let cover
+  const duration = Math.max(3,seconds)*1000
+
   function showSlide() {
-    photo.onload = () => applyCrop(photo,crops[index])
-    photo.src = slides[index]
-    if (slides[index] !== 'storefront.webp') photo.alt = 'Burger777'
+    cover?.remove()
+    cover = null
+    const src = slides[index]
+    photo.onload = () => {
+      applyCrop(photo,crops[index])
+      // Identify this flattened poster by content, even after reordering slides.
+      if (still.matches || src.length !== 164579 ||
+          !src.startsWith('xA//E1bj5gj9aB0pRzX5LD/AIKX6r/0T',64000)) return
+      photo.alt = 'People who يحبون to eat, always come هنا — Burger777'
+      cover = document.createElement('div')
+      cover.setAttribute('aria-hidden','true')
+      cover.style.cssText = photo.style.cssText
+      cover.style.position = 'absolute'
+      cover.style.pointerEvents = 'none'
+      control.append(cover)
+      // Row edges in the original 1448px artwork. Keep the logo uncovered.
+      const edges = [255,398,563,696,831,992]
+      const colors = ['#55534d','#53524d','#53514c','#52514c','#51504b']
+      const step = Math.min(680,duration*.14)
+      colors.forEach((color,i)=>{
+        const strip = document.createElement('div')
+        Object.assign(strip.style,{
+          position:'absolute',left:0,right:0,background:color,
+          top:100*edges[i]/1448+'%',bottom:100*(1448-edges[i+1])/1448+'%'
+        })
+        cover.append(strip)
+        const fade = strip.animate([{opacity:1},{opacity:0}],{
+          duration:step*.8,delay:step*i,fill:'both',easing:'ease-in-out'
+        })
+        if(paused) fade.pause()
+      })
+    }
+    photo.alt = src==='storefront.webp' ? 'واجهة برجر 777 | Burger777' : 'Burger777'
+    photo.src = src
   }
   showSlide()
   if (slides.length < 2) return
-  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const control = photo.parentElement
   control.setAttribute('role','button')
   control.tabIndex = 0
   function update() {
     control.setAttribute('aria-label', paused ? 'تشغيل / Play' : 'إيقاف مؤقت / Pause')
   }
   update()
-  control.onclick = () => { paused = !paused; update() }
+  function syncAnimation(){
+    for(const fade of cover?.getAnimations({subtree:true}) ?? []){
+      if(fade.playState !== 'finished') paused || document.hidden ? fade.pause() : fade.play()
+    }
+  }
+  document.addEventListener('visibilitychange',syncAnimation)
+  control.onclick = () => { paused = !paused; syncAnimation(); update() }
   control.onkeydown = event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
@@ -83,6 +124,6 @@ async function loadContent() {
       index = (index + 1) % slides.length
       showSlide()
     }
-  }, Math.max(3,seconds)*1000)
+  }, duration)
 }
 loadContent().catch(() => console.warn('Using default restaurant content'))
