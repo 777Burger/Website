@@ -13,13 +13,20 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="admin.css?v=5">
 <main>
 <header><img width="88" src="../777.svg" alt="777"><a href="../" target="_blank" rel="noopener">عرض الموقع</a></header>
 <h1>إدارة الموقع</h1>
 <form id="login">
-<h2>تسجيل الدخول عبر رمز GitHub</h2>
-<p>الصق رمز الوصول الطويل الذي يبدأ بـ <bdi dir="ltr">github_pat_</bdi> والمخصص لمستودع Website فقط. يُرسل إلى GitHub للتحقق والنشر، وينتهي استخدامه عند الخروج أو تحديث الصفحة.</p>
+<h2 id="loginTitle">إعداد الدخول على هذا الجهاز</h2>
+<p id="localHelp">استخدم جهازك الشخصي فقط. اختر اسمًا وكلمة مرور خاصة باللوحة، وأدخل رمز GitHub مرة واحدة لتشفيره وحفظه في هذا المتصفح. لا تستخدم كلمة مرور GitHub. احتفظ بالرمز لإعداد جهاز آخر أو عند مسح بيانات المتصفح.</p>
+<div id="credentials">
+<label>اسم المستخدم<input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required></label>
+<label>كلمة المرور<input id="password" type="password" autocomplete="new-password" required></label>
+<label id="repeatLabel">تأكيد كلمة المرور<input id="repeat" type="password" autocomplete="new-password" required></label>
+</div>
+<div id="githubFields">
+<p>الصق رمز الوصول الطويل الذي يبدأ بـ <bdi dir="ltr">github_pat_</bdi> والمخصص لمستودع Website فقط. يُرسل إلى GitHub للتحقق والنشر.</p>
 <details><summary>كيف أنشئ الرمز؟</summary>
 <ol><li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء رمز محدود الصلاحية</a> بحساب 777Burger.</li>
 <li>اختر اسمًا للرمز وتاريخ انتهاء قصيرًا.</li>
@@ -27,8 +34,13 @@
 <li>في Permissions اختر Contents ثم Read and write، واترك باقي الصلاحيات الافتراضية.</li>
 <li>اضغط Generate token واحفظه في مدير كلمات المرور. لا ترسله لأحد.</li></ol></details>
 <label>رمز وصول GitHub<input id="token" placeholder="github_pat_…" autocapitalize="none" spellcheck="false" aria-describedby="feedback" type="password" autocomplete="off" dir="ltr" required></label>
+</div>
 <div id="feedback" role="alert"></div>
-<button type="submit">دخول</button>
+<button type="submit" id="enter">تفعيل الدخول على هذا الجهاز</button>
+<button type="button" id="once">دخول بالرمز دون حفظه</button>
+<button type="button" id="setup" hidden>إعادة إعداد الدخول بالرمز</button>
+<button type="button" id="unlock" hidden>دخول بكلمة المرور</button>
+<button type="button" id="forget" hidden>حذف الدخول المحفوظ من الجهاز</button>
 </form>
 <form id="editor" hidden>
 <section><h2>صور الواجهة</h2>
@@ -52,4 +64,4 @@
 </form>
 <p id="status" role="status"></p>
 </main>
-<script src="../crop.js"></script><script src="admin.js?v=4"></script></html>
+<script src="../crop.js"></script><script src="device.js"></script><script src="admin.js?v=5"></script></html>

@@ -24,3 +24,7 @@ button:disabled{opacity:.5}
 .adjust input{padding:0;margin:0;height:34px;accent-color:#a7f3eb;direction:ltr}
 .adjust button{background:#056873;padding:8px 12px}
 .adjust p{margin:0;font-size:14px}
+#login button{display:block;width:100%;margin:8px 0}
+#login button[hidden]{display:none}
+#login button[type=button]{background:#04555d;color:white}
+#login #forget{background:transparent;font-size:14px;text-decoration:underline}

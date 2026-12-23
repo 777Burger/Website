@@ -152,22 +152,17 @@ $('file').onchange=async()=>{
 }
 $('login').onsubmit=async e=>{
   e.preventDefault()
-  token=$('token').value.trim()
-  $('token').value=''
-  if(!token.startsWith('github_pat_')){
-    const numeric = /^[0-9٠-٩]{6}$/.test(token)
-    token=null
-    notify(numeric ? 'لا يمكن الدخول برقم من ست خانات. افتح «كيف أنشئ الرمز؟» ثم الصق رمز الوصول الطويل من GitHub.' : 'أدخل رمز وصول GitHub كاملًا بدءًا من github_pat_')
-    return
-  }
+  const mode=deviceLogin.mode
   $('login').inert=true
   notify('جارٍ التحقق…')
   try{
-
+    token=await deviceLogin.read(mode)
     const user=await request('/user')
     const info=await request(repo)
     if(user.login.toLowerCase()!=='777burger'||!info.permissions?.push) throw Error('الدخول مخصص لحساب 777Burger المخوّل بالنشر.')
     const file=await request(path+'?ref=main')
+    if(mode==='setup') await deviceLogin.save(token)
+    $('login').reset()
     sha=file.sha
     data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
     data.crops=data.slides.map((_,i)=>data.crops?.[i]??{})
@@ -232,7 +227,7 @@ $('editor').onsubmit=async e=>{
 function logout(){
   token=sha=data=null
   $('retry').hidden=true
-  $('login').reset()
+  deviceLogin.start()
   $('editor').reset()
   $('fields').replaceChildren()
   $('slides').replaceChildren()
