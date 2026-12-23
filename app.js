@@ -64,14 +64,20 @@ async function loadContent() {
   showSlide()
   if (slides.length < 2) return
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const control = document.createElement('button')
+  const control = photo.parentElement
+  control.setAttribute('role','button')
+  control.tabIndex = 0
   function update() {
-    control.textContent = paused ? '▶' : 'Ⅱ'
     control.setAttribute('aria-label', paused ? 'تشغيل / Play' : 'إيقاف مؤقت / Pause')
   }
   update()
   control.onclick = () => { paused = !paused; update() }
-  photo.parentElement.append(control)
+  control.onkeydown = event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      if (!event.repeat) control.click()
+    }
+  }
   setInterval(() => {
     if (!paused && !document.hidden) {
       index = (index + 1) % slides.length

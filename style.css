@@ -47,6 +47,6 @@ html[lang=en] .bbq div{direction:ltr}
 .bbq a{font-size:4.1cqw;padding:10px 0}
 .bbq bdi{text-decoration:underline;text-underline-offset:4px}
 .frame{position:relative;overflow:hidden;aspect-ratio:554 / 522;border-radius:5cqw}
-.frame button{position:absolute;bottom:8px;left:8px;padding:0;width:38px;height:38px;background:#000a}
+.frame[role=button]{cursor:pointer}
 main>a[data-link="menu"]{display:flex;align-items:center;justify-content:center;gap:11px;padding-block:29px;font-size:22px;font-weight:700;-webkit-text-stroke:.35px currentColor}
 main>a[data-link="menu"] svg{width:29px;height:29px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
