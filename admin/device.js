@@ -19,7 +19,7 @@ const deviceLogin = (() => {
     field('username').disabled=field('password').disabled=once
     field('repeatLabel').hidden=field('repeat').disabled=!setup
     field('password').autocomplete=setup?'new-password':'current-password'
-    field('password').placeholder=setup?'١٢ حرفًا على الأقل':''
+    field('password').placeholder=setup?'٦ خانات على الأقل، ويمكن أن تكون كلها أرقامًا':''
     field('githubFields').hidden=field('token').disabled=next==='unlock'
     field('enter').textContent=setup?'تفعيل الدخول على هذا الجهاز':'دخول'
     field('once').hidden=once
@@ -52,7 +52,7 @@ const deviceLogin = (() => {
       }catch{throw Error('تعذّر فتح الدخول المحفوظ. تحقق من الاسم وكلمة المرور أو أعد الإعداد برمز GitHub.')}
     }
     if(next==='setup'){
-      if(field('password').value.trim().length<12) throw Error('اختر كلمة مرور قوية من ١٢ حرفًا على الأقل.')
+      if(field('password').value.trim().length<6) throw Error('اختر كلمة مرور من ٦ خانات على الأقل، ويمكن أن تكون كلها أرقامًا.')
       if(field('password').value!==field('repeat').value) throw Error('كلمتا المرور غير متطابقتين.')
     }
     const value=field('token').value.trim()
