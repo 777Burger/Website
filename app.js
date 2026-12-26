@@ -63,7 +63,7 @@ async function loadContent() {
   const duration = Math.max(3,seconds)*1000
 
   function isPoster(src) {
-    return src.length === 164579 && src.startsWith('xA//E1bj5gj9aB0pRzX5LD/AIKX6r/0T',64000)
+    return src.length === 132887 && src.startsWith('r7FYa8u11t7z+xVgelZeVml5n1mnU2Vq',64000)
   }
   const repeat = slides.length === 1 && isPoster(slides[0]) && !still.matches
 
@@ -83,15 +83,15 @@ async function loadContent() {
       cover.style.position = 'absolute'
       cover.style.pointerEvents = 'none'
       control.append(cover)
-      // Row edges in the original 1448px artwork. Keep the logo uncovered.
-      const edges = [255,398,563,696,831,992]
+      // Row edges in the original 1044px artwork. Keep the logo uncovered.
+      const edges = [15,162,330,466,604,751]
       const colors = ['#55534d','#53524d','#53514c','#52514c','#51504b']
       const step = Math.min(680,duration*.14)
       colors.forEach((color,i)=>{
         const strip = document.createElement('div')
         Object.assign(strip.style,{
           position:'absolute',left:0,right:0,background:color,
-          top:100*edges[i]/1448+'%',bottom:100*(1448-edges[i+1])/1448+'%'
+          top:100*edges[i]/1044+'%',bottom:100*(1044-edges[i+1])/1044+'%'
         })
         cover.append(strip)
         // A shared timeline keeps the full poster visible for five seconds.
